@@ -1,0 +1,38 @@
+.footer {
+  background: #0b1118;
+  border-top: 1px solid #243442;
+  color: #94a3b8;
+}
+
+.footer-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.footer-brand {
+  color: #10b981;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.footer-container p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.footer-note {
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px 16px;
+  }
+}

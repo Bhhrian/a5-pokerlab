@@ -1,1 +1,36 @@
-<p>navbar works!</p>
+<header class="navbar">
+  <div class="nav-container">
+    <a routerLink="/calculator" class="brand">
+      <span class="brand-icon" aria-hidden="true">♠</span>
+      <span>Poker<span class="brand-accent">Lab</span>.</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a routerLink="/calculator"
+         routerLinkActive="active"
+         ariaCurrentWhenActive="page">
+        Calculator
+      </a>
+
+      <a routerLink="/analyzer"
+         routerLinkActive="active"
+         ariaCurrentWhenActive="page">
+        Analyzer
+      </a>
+
+      <a routerLink="/explorer"
+         routerLinkActive="active"
+         ariaCurrentWhenActive="page">
+        Explorer
+      </a>
+
+      <a routerLink="/history"
+         routerLinkActive="active"
+         ariaCurrentWhenActive="page">
+        History
+      </a>
+    </nav>
+
+    <span class="nav-badge">Probability Lab</span>
+  </div>
+</header>
