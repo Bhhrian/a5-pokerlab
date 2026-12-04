@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { Analyzer } from './analyzer';
 
 describe('Analyzer', () => {
@@ -8,12 +7,12 @@ describe('Analyzer', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Analyzer],
+      imports: [Analyzer]
     }).compileComponents();
 
     fixture = TestBed.createComponent(Analyzer);
     component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   it('should create', () => {

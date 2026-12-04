@@ -1,0 +1,319 @@
+.analyzer-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.analyzer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Stage selection */
+
+.stage-selector {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stage-selector button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 18px;
+
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 600;
+
+  transition: var(--transition);
+}
+
+.stage-selector button span {
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.stage-selector button.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-muted);
+}
+
+/* Outs slider */
+
+.outs-control {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.outs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.outs-header label {
+  font-weight: 600;
+}
+
+.outs-value {
+  color: var(--accent);
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 700;
+}
+
+input[type='range'] {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* Probability cards */
+
+.probability-grid,
+.pot-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.rule-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.probability-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  min-width: 0;
+  padding: 24px;
+
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.probability-card small {
+  font-size: 16px;
+}
+
+.probability-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--border);
+}
+
+.probability-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 10px;
+  transition: width 200ms ease;
+}
+
+/* Draw presets */
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.preset-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  padding: 18px;
+  text-align: left;
+
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+
+  transition: var(--transition);
+}
+
+.preset-card:hover {
+  border-color: var(--accent);
+}
+
+.preset-card.selected {
+  border-color: var(--accent);
+  background: var(--accent-muted);
+}
+
+.preset-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.preset-outs {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.preset-description {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Mathematical formulas */
+
+.formula-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 24px;
+  background: var(--bg-secondary);
+
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+}
+
+.formula-box h3 {
+  font-size: 15px;
+}
+
+.formula {
+  font-family: var(--font-heading);
+  font-size: clamp(16px, 2vw, 21px);
+  overflow-wrap: anywhere;
+}
+
+.formula-substitution {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.formula-box strong {
+  font-family: var(--font-heading);
+  font-size: 24px;
+}
+
+.analysis-note {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.validation-message {
+  color: var(--gold);
+  font-size: 13px;
+}
+
+/* Reference table */
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.odds-table {
+  width: 100%;
+  min-width: 540px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.odds-table th,
+.odds-table td {
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.odds-table thead th {
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.odds-table tbody th {
+  font-weight: 500;
+}
+
+.odds-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.odds-table tbody tr:hover {
+  background: var(--bg-hover);
+}
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+
+  .rule-grid,
+  .preset-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .probability-card {
+    padding: 16px;
+  }
+
+  .formula-box {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .probability-grid,
+  .pot-inputs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stage-selector button {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .probability-fill,
+  .preset-card,
+  .stage-selector button {
+    transition: none;
+  }
+}

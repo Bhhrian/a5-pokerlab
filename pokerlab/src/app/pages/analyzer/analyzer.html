@@ -1,12 +1,551 @@
 <section class="page">
-  <header class="page-header">
-    <span class="eyebrow">02 / Probability Analyzer</span>
 
-    <h1 class="page-title">Understand the Odds.</h1>
+  <header class="page-header">
+
+    <span class="eyebrow">
+      02 / Probability Analyzer
+    </span>
+
+    <h1 class="page-title">
+      Understand the Odds.
+    </h1>
 
     <p class="page-description">
-      Explore drawing probabilities, outs, and pot odds
-      through interactive mathematical analysis.
+      Explore drawing probabilities, outs, and
+      pot odds through interactive mathematical analysis.
     </p>
+
   </header>
+
+  <!-- Drawing Probability -->
+
+  <section class="panel analyzer-panel">
+
+    <div class="analyzer-header">
+
+      <div>
+        <span class="eyebrow">
+          Combinatorial Analysis
+        </span>
+
+        <h2 class="section-title">
+          Drawing Probability
+        </h2>
+
+        <p class="panel-description">
+          Calculate the probability of hitting
+          at least one of your outs.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="resetAnalyzer()">
+        Reset
+      </button>
+
+    </div>
+
+    <div class="stage-selector"
+      role="group"
+      aria-label="Current poker stage">
+
+      <button
+        type="button"
+        [class.active]="stage() === 'flop'"
+        [attr.aria-pressed]="stage() === 'flop'"
+        (click)="updateStage('flop')">
+
+        Flop
+        <span>2 cards remaining</span>
+
+      </button>
+
+      <button
+        type="button"
+        [class.active]="stage() === 'turn'"
+        [attr.aria-pressed]="stage() === 'turn'"
+        (click)="updateStage('turn')">
+
+        Turn
+        <span>1 card remaining</span>
+
+      </button>
+
+    </div>
+
+    <div class="outs-control">
+
+      <div class="outs-header">
+
+        <label for="outs-slider">
+          Number of Outs
+        </label>
+
+        <span class="outs-value">
+          {{ outs() }}
+        </span>
+
+      </div>
+
+      <input
+        id="outs-slider"
+        type="range"
+        min="0"
+        max="20"
+        step="1"
+        #outsSlider
+        [value]="outs()"
+        (input)="updateOuts(outsSlider.value)">
+
+      <div class="range-labels" aria-hidden="true">
+        <span>0 outs</span>
+        <span>10 outs</span>
+        <span>20 outs</span>
+      </div>
+
+      <p class="panel-description">
+        Outs are unseen cards that complete a
+        specified draw or improve your hand.
+      </p>
+
+    </div>
+
+    <div class="probability-grid" aria-live="polite">
+
+      <div class="probability-card">
+
+        <span class="stat-label">
+          Next Card Probability
+        </span>
+
+        <span class="stat-value text-accent">
+          {{ drawingResult().nextCard.toFixed(2) }}%
+        </span>
+
+        <div class="probability-track" aria-hidden="true">
+          <div
+            class="probability-fill"
+            [style.width.%]="drawingResult().nextCard">
+          </div>
+        </div>
+
+        <span class="panel-description">
+          Probability of hitting an out on the next card.
+        </span>
+
+      </div>
+
+      <div class="probability-card">
+
+        <span class="stat-label">
+          Probability by River
+        </span>
+
+        <span class="stat-value text-accent">
+          {{ drawingResult().byRiver.toFixed(2) }}%
+        </span>
+
+        <div class="probability-track" aria-hidden="true">
+          <div
+            class="probability-fill"
+            [style.width.%]="drawingResult().byRiver">
+          </div>
+        </div>
+
+        <span class="panel-description">
+          Probability of hitting at least one out
+          by the final community card.
+        </span>
+
+      </div>
+
+    </div>
+
+    <p class="analysis-note">
+      These calculations assume a fixed set of
+      distinct outs. Completing a draw does not
+      necessarily mean winning the hand.
+    </p>
+
+  </section>
+
+  <!-- Common Drawing Hands -->
+
+  <section class="panel analyzer-panel">
+
+    <div>
+
+      <span class="eyebrow">
+        Interactive Presets
+      </span>
+
+      <h2 class="section-title">
+        Common Drawing Hands
+      </h2>
+
+      <p class="panel-description">
+        Select a common draw to automatically
+        update the probability calculator.
+      </p>
+
+    </div>
+
+    <div class="preset-grid">
+
+      @for (preset of presets; track preset.id) {
+
+        <button
+          type="button"
+          class="preset-card"
+          [class.selected]="activePreset() === preset.id"
+          [attr.aria-pressed]="activePreset() === preset.id"
+          (click)="selectPreset(preset.id)">
+
+          <div class="preset-header">
+
+            <strong>{{ preset.name }}</strong>
+
+            <span class="preset-outs">
+              {{ preset.outs }} outs
+            </span>
+
+          </div>
+
+          <span class="preset-description">
+            {{ preset.description }}
+          </span>
+
+        </button>
+
+      }
+
+    </div>
+
+    <p class="analysis-note">
+      Presets represent typical draw patterns.
+      Actual outs depend on known cards,
+      overlapping draws, and the hand being targeted.
+    </p>
+
+  </section>
+
+  <!-- Rule of 2 and 4 -->
+
+  <section class="panel analyzer-panel">
+
+    <div>
+
+      <span class="eyebrow">
+        Approximation vs. Exact
+      </span>
+
+      <h2 class="section-title">
+        Rule of 2 and 4
+      </h2>
+
+      <p class="panel-description">
+        Compare a common mental-math approximation
+        with the exact drawing probability.
+      </p>
+
+    </div>
+
+    <div class="rule-grid">
+
+      <div class="probability-card">
+
+        <span class="stat-label">
+          Rule of {{ stage() === 'flop' ? 4 : 2 }}
+        </span>
+
+        <span class="stat-value text-gold">
+          {{ drawingResult().ruleEstimate.toFixed(2) }}%
+        </span>
+
+        <span class="panel-description">
+          {{ outs() }} outs ×
+          {{ stage() === 'flop' ? 4 : 2 }}
+        </span>
+
+      </div>
+
+      <div class="probability-card">
+
+        <span class="stat-label">
+          Exact Probability
+        </span>
+
+        <span class="stat-value text-accent">
+          {{ drawingResult().byRiver.toFixed(2) }}%
+        </span>
+
+        <span class="panel-description">
+          Calculated without replacement.
+        </span>
+
+      </div>
+
+      <div class="probability-card">
+
+        <span class="stat-label">
+          Approximation Error
+        </span>
+
+        <span class="stat-value">
+          {{ drawingResult().approximationError.toFixed(2) }}
+          <small>pp</small>
+        </span>
+
+        <span class="panel-description">
+          Absolute percentage-point difference.
+        </span>
+
+      </div>
+
+    </div>
+
+    <div class="formula-box">
+
+      <h3>Mathematical Formula</h3>
+
+      @if (stage() === 'flop') {
+
+        <p class="formula">
+          P = 1 −
+          ((47 − outs) / 47) ×
+          ((46 − outs) / 46)
+        </p>
+
+        <p class="formula-substitution">
+          P = 1 −
+          ({{ 47 - outs() }} / 47) ×
+          ({{ 46 - outs() }} / 46)
+        </p>
+
+      } @else {
+
+        <p class="formula">
+          P = outs / 46
+        </p>
+
+        <p class="formula-substitution">
+          P = {{ outs() }} / 46
+        </p>
+
+      }
+
+      <strong class="text-accent">
+        P = {{ drawingResult().byRiver.toFixed(2) }}%
+      </strong>
+
+    </div>
+
+  </section>
+
+  <!-- Pot Odds -->
+
+  <section class="panel analyzer-panel">
+
+    <div>
+
+      <span class="eyebrow">
+        Mathematical Concepts
+      </span>
+
+      <h2 class="section-title">
+        Pot Odds Calculator
+      </h2>
+
+      <p class="panel-description">
+        Explore the relationship between a call amount
+        and the mathematical break-even equity.
+      </p>
+
+    </div>
+
+    <div class="pot-inputs">
+
+      <div class="field">
+
+        <label for="pot-size">
+          Current Pot (chips)
+        </label>
+
+        <input
+          id="pot-size"
+          type="number"
+          min="0"
+          step="1"
+          #potInput
+          [value]="potSize()"
+          (input)="updatePotSize(potInput.value)">
+
+      </div>
+
+      <div class="field">
+
+        <label for="call-amount">
+          Amount to Call (chips)
+        </label>
+
+        <input
+          id="call-amount"
+          type="number"
+          min="1"
+          step="1"
+          #callInput
+          [value]="callAmount()"
+          (input)="updateCallAmount(callInput.value)">
+
+      </div>
+
+    </div>
+
+    @if (potOddsResult(); as odds) {
+
+      <div class="rule-grid" aria-live="polite">
+
+        <div class="probability-card">
+
+          <span class="stat-label">
+            Break-even Equity
+          </span>
+
+          <span class="stat-value text-accent">
+            {{ odds.requiredEquity.toFixed(2) }}%
+          </span>
+
+        </div>
+
+        <div class="probability-card">
+
+          <span class="stat-label">
+            Reward-to-Risk Ratio
+          </span>
+
+          <span class="stat-value text-gold">
+            {{ odds.rewardToRisk.toFixed(2) }} : 1
+          </span>
+
+        </div>
+
+        <div class="probability-card">
+
+          <span class="stat-label">
+            Pot After Call
+          </span>
+
+          <span class="stat-value">
+            {{ odds.finalPot.toLocaleString('en-US') }}
+          </span>
+
+        </div>
+
+      </div>
+
+      <div class="formula-box">
+
+        <h3>Break-even Formula</h3>
+
+        <p class="formula">
+          Required Equity =
+          Call / (Current Pot + Call)
+        </p>
+
+        <p class="formula-substitution">
+          {{ odds.callAmount }} /
+          ({{ odds.potSize }} + {{ odds.callAmount }})
+        </p>
+
+        <strong class="text-accent">
+          {{ odds.requiredEquity.toFixed(2) }}%
+        </strong>
+
+      </div>
+
+    } @else {
+
+      <p class="validation-message" role="status">
+        Enter a non-negative pot size and
+        a positive call amount.
+      </p>
+
+    }
+
+    <p class="analysis-note">
+      This simplified model excludes future betting,
+      rake, and other game-specific factors.
+      Drawing probability and showdown equity
+      are different concepts.
+    </p>
+
+  </section>
+
+  <!-- Comparison Table -->
+
+  <section class="panel analyzer-panel">
+
+    <div>
+
+      <span class="eyebrow">
+        Probability Reference
+      </span>
+
+      <h2 class="section-title">
+        Drawing Odds Comparison
+      </h2>
+
+      <p class="panel-description">
+        Exact probabilities for common drawing hands
+        at the selected stage.
+      </p>
+
+    </div>
+
+    <div class="table-scroll"
+      tabindex="0"
+      role="region"
+      aria-label="Drawing probability comparison table">
+
+      <table class="odds-table">
+
+        <thead>
+          <tr>
+            <th scope="col">Draw Type</th>
+            <th scope="col">Outs</th>
+            <th scope="col">Next Card</th>
+            <th scope="col">By River</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (row of comparisonRows(); track row.id) {
+
+            <tr>
+
+              <th scope="row">{{ row.name }}</th>
+
+              <td>{{ row.outs }}</td>
+
+              <td>{{ row.nextCard.toFixed(2) }}%</td>
+
+              <td class="text-accent">
+                {{ row.byRiver.toFixed(2) }}%
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
 </section>
