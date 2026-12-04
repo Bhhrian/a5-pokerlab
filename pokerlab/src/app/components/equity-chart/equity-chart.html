@@ -1,1 +1,50 @@
-<p>equity-chart works!</p>
+<div class="chart-wrapper">
+
+  <div class="chart-container">
+
+    <canvas
+      #chartCanvas
+      role="img"
+      [attr.aria-label]="
+        'Simulation results: Win ' +
+        result().winRate.toFixed(2) +
+        ' percent, Tie ' +
+        result().tieRate.toFixed(2) +
+        ' percent, Loss ' +
+        result().lossRate.toFixed(2) +
+        ' percent'
+      ">
+    </canvas>
+
+    <div class="chart-center">
+      <span class="equity-value">
+        {{ result().equity.toFixed(2) }}%
+      </span>
+
+      <span class="equity-label">
+        EQUITY
+      </span>
+    </div>
+
+  </div>
+
+  <div class="chart-legend">
+
+    <span>
+      <i class="legend-dot win"></i>
+      Win
+    </span>
+
+    <span>
+      <i class="legend-dot tie"></i>
+      Tie
+    </span>
+
+    <span>
+      <i class="legend-dot loss"></i>
+      Loss
+    </span>
+
+  </div>
+
+</div>
