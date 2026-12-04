@@ -61,6 +61,45 @@
 
     </div>
 
+    <!-- Live Hand Evaluation -->
+
+    <div class="hand-result" aria-live="polite">
+
+      @if (currentHand(); as hand) {
+
+        <div class="hand-result-header">
+          <span class="eyebrow">Current Best Hand</span>
+
+          <h2 class="hand-name">
+            {{ hand.name }}
+          </h2>
+        </div>
+
+        <div class="best-cards">
+          @for (card of hand.bestCards; track card.id) {
+            <app-playing-card [card]="card">
+            </app-playing-card>
+          }
+        </div>
+
+        <p class="panel-description">
+          The strongest five-card combination
+          from your currently selected cards.
+        </p>
+
+      } @else {
+
+        <span class="eyebrow">Hand Evaluation</span>
+
+        <p class="panel-description">
+          Select two hole cards and at least three
+          community cards to evaluate your hand.
+        </p>
+
+      }
+
+    </div>
+
   </section>
 
   <div class="selector-layout">

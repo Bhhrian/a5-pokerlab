@@ -93,3 +93,48 @@
     font-size: 10px;
   }
 }
+
+.hand-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+
+  padding: 24px;
+
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  text-align: center;
+}
+
+.hand-result-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hand-name {
+  color: var(--gold);
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.best-cards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 768px) {
+  .hand-result {
+    padding: 16px;
+  }
+
+  .hand-name {
+    font-size: 26px;
+  }
+}
