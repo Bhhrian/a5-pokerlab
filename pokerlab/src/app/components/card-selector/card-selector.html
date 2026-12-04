@@ -1,1 +1,61 @@
-<p>card-selector works!</p>
+<section class="card-selector">
+
+  <div class="selector-header">
+    <h2 class="panel-title">{{ title() }}</h2>
+
+    <span class="selection-count" aria-live="polite">
+      {{ selectedCards().length }} / {{ maxCards() }} selected
+    </span>
+  </div>
+
+  <p class="selector-description">
+    Select cards from the deck below.
+    Select a card again to remove it.
+  </p>
+
+  <div class="deck">
+
+    @for (suit of suits; track suit) {
+      <div class="suit-group">
+
+        <h3 class="suit-label">
+          {{ suitNames[suit] }}
+        </h3>
+
+        <div class="card-grid">
+
+          @for (card of getCardsBySuit(suit); track card.id) {
+            <button
+              type="button"
+              class="card-button"
+              [class.selected]="isSelected(card)"
+              [disabled]="isDisabled(card)"
+              [attr.aria-label]="cardLabel(card)"
+              [attr.aria-pressed]="isSelected(card)"
+              (click)="toggleCard(card)">
+
+              <app-playing-card
+                [card]="card"
+                [compact]="true">
+              </app-playing-card>
+
+            </button>
+          }
+
+        </div>
+      </div>
+    }
+
+  </div>
+
+  <button
+    type="button"
+    class="btn btn-secondary reset-button"
+    [disabled]="selectedCards().length === 0"
+    (click)="clearSelection()">
+
+    Reset Selection
+
+  </button>
+
+</section>

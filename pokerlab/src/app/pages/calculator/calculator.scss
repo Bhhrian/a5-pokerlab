@@ -1,0 +1,95 @@
+.table-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.poker-table {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+
+  min-height: 400px;
+  padding: 32px 16px;
+
+  background: radial-gradient(
+    ellipse at center,
+    #14563e 0%,
+    #0c3529 60%,
+    #09251e 100%
+  );
+
+  border: 8px solid #263d35;
+  border-radius: 100px;
+
+  box-shadow:
+    inset 0 0 0 2px #39735d,
+    inset 0 0 60px rgba(0, 0, 0, 0.3);
+}
+
+.table-brand {
+  color: #8ab7a4;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.board-area,
+.hero-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.card-area-label {
+  color: #d1fae5;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.board-cards,
+.hero-cards {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.selector-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 768px) {
+  .poker-table {
+    min-height: 340px;
+    border-width: 5px;
+    border-radius: 40px;
+    padding: 24px 8px;
+  }
+
+  .board-cards {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .table-brand {
+    font-size: 10px;
+  }
+}

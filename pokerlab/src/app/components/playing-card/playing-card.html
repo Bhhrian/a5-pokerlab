@@ -1,1 +1,27 @@
-<p>playing-card works!</p>
+<div
+  class="playing-card"
+  [class.red]="isRed()"
+  [class.compact]="compact()"
+  [class.empty]="!card()"
+  role="img"
+  [attr.aria-label]="label()">
+
+  @if (card(); as currentCard) {
+    <div class="card-corner top" aria-hidden="true">
+      <span>{{ currentCard.rank }}</span>
+      <span>{{ symbol() }}</span>
+    </div>
+
+    <span class="card-symbol" aria-hidden="true">
+      {{ symbol() }}
+    </span>
+
+    <div class="card-corner bottom" aria-hidden="true">
+      <span>{{ currentCard.rank }}</span>
+      <span>{{ symbol() }}</span>
+    </div>
+  } @else {
+    <span class="empty-symbol" aria-hidden="true">+</span>
+  }
+
+</div>

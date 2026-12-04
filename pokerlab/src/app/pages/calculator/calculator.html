@@ -1,4 +1,5 @@
 <section class="page">
+
   <header class="page-header">
     <span class="eyebrow">01 / Equity Calculator</span>
 
@@ -9,4 +10,81 @@
       opponents using Monte Carlo simulations.
     </p>
   </header>
+
+  <section class="panel table-preview">
+
+    <div class="table-header">
+      <div>
+        <h2 class="panel-title">Your Poker Table</h2>
+        <p class="panel-description">
+          Build a hand to begin your analysis.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="resetAll()">
+        Reset Table
+      </button>
+    </div>
+
+    <div class="poker-table">
+
+      <div class="table-brand" aria-hidden="true">
+        ♠ POKERLAB
+      </div>
+
+      <div class="board-area">
+        <h3 class="card-area-label">Community Cards</h3>
+
+        <div class="board-cards">
+          @for (index of [0, 1, 2, 3, 4]; track index) {
+            <app-playing-card
+              [card]="boardCards()[index] ?? null">
+            </app-playing-card>
+          }
+        </div>
+      </div>
+
+      <div class="hero-area">
+        <h3 class="card-area-label">Your Hand</h3>
+
+        <div class="hero-cards">
+          @for (index of [0, 1]; track index) {
+            <app-playing-card
+              [card]="heroCards()[index] ?? null">
+            </app-playing-card>
+          }
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <div class="selector-layout">
+
+    <section class="panel">
+      <app-card-selector
+        title="Your Hole Cards"
+        [maxCards]="2"
+        [selectedCards]="heroCards()"
+        [disabledCards]="boardCards()"
+        (selectionChange)="updateHeroCards($event)">
+      </app-card-selector>
+    </section>
+
+    <section class="panel">
+      <app-card-selector
+        title="Community Cards"
+        [maxCards]="5"
+        [selectedCards]="boardCards()"
+        [disabledCards]="heroCards()"
+        (selectionChange)="updateBoardCards($event)">
+      </app-card-selector>
+    </section>
+
+  </div>
+
 </section>
