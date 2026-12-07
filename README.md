@@ -82,4 +82,4 @@ I prioritized responsive design and accessibility because financial information 
 The development server and production build were successfully run during development. Manual checks included the Simulator, Compare, navigation, calculation results, comparison chart, high-contrast mode, invalid input handling, API error handling, and mobile layout. External market data availability can vary.
 
 ## Demo
-[Add demo video location after recording.]
+The demo video is included in the submission ZIP file as `MarketTimeMachine_Demo.mov`.
