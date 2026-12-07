@@ -2,7 +2,7 @@ import {Component,Input,ChangeDetectorRef,inject} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {CurrencyPipe,DecimalPipe} from '@angular/common';
 const assets=['BTC','ETH','SOL'];
-const earliest: Record<string,string>={BTC:'2015-01-01',ETH:'2017-01-01',SOL:'2021-07-01'};
+const earliest: Record<string,string>={BTC:'2022-01-01',ETH:'2022-01-01',SOL:'2022-01-01'};
 type Result={asset:string,start:number,end:number,value:number,profit:number,percent:number};
 async function price(asset:string,date:string):Promise<number>{
  const timestamp=Math.floor(Date.parse(date+'T00:00:00Z')/1000);
@@ -18,7 +18,7 @@ async function price(asset:string,date:string):Promise<number>{
  return p;
  }catch{
  const response=await fetch('https://min-api.cryptocompare.com/data/pricehistorical?fsym='+asset+'&tsyms=USD&ts='+timestamp).catch(()=>null);
- if(!response?.ok)throw Error('Market data unavailable for '+asset+'. Please retry later.');
+ if(!response?.ok)throw Error('Market data unavailable for '+asset+' on '+date+'. Try another date or retry later.');
  const data=await response.json();const p=data[asset]?.USD;
  if(typeof p!=='number'||p<=0)throw Error('No price available for '+asset+' on '+date+'.');
  return p;
