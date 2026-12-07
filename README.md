@@ -3,7 +3,7 @@
 ## Authors
 Names: Hyeonbeen Han
 
-Emails: [Enter UCI email]
+Emails: hyeonbeh@uci.edu
 
 ## Project Basics
 
@@ -21,7 +21,7 @@ npm start
 Open http://localhost:4200, or the URL printed in the terminal. An internet connection is required for market data. To create a production build, run `npm run build`.
 
 ### 3. How long, in hours, did it take you to complete this assignment?
-[Enter actual total hours, including development and testing.]
+Approximately 20 hours, including development and testing.
 
 ### 4. What online resources did you consult when completing this assignment?
 I used ChatGPT (https://chatgpt.com/) extensively to plan the application, generate and revise Angular code, simplify the file structure, implement the interface and API integration, troubleshoot failed API requests, and draft documentation.
@@ -35,7 +35,7 @@ Example prompts included:
 The application uses the Coinbase Exchange API (https://api.exchange.coinbase.com/) and a CryptoCompare fallback (https://min-api.cryptocompare.com/).
 
 ### 5. What classmates or other individuals did you consult as part of this assignment? What did you discuss?
-[Confirm whether any classmates or other individuals were consulted and describe their contributions, if applicable.]
+I completed this assignment individually and did not collaborate with classmates or other individuals. My use of ChatGPT is disclosed in Question 4.
 
 ## Requirements
 
